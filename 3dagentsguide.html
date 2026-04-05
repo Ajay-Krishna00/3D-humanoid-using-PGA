@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Genesis Engine: Procedural Humanoid Fabrication Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6366f1;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --accent: #10b981;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px;
+    }
+
+    h2 {
+      color: var(--accent);
+      margin-top: 2rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 15px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin: 1rem 0;
+      border: 1px solid #334155;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      background: #000;
+      padding: 2px 5px;
+      border-radius: 4px;
+      color: #fbbf24;
+    }
+
+    .logic-box {
+      background: #000;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      border-left: 4px solid var(--primary);
+    }
+
+    .tdd-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .badge {
+      background: var(--primary);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #334155;
+    }
+
+    th {
+      color: var(--primary);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>🧬 Project: Genesis Humanoid Fabrication</h1>
+    <p>This document outlines the implementation of the <strong>Genesis Engine (Layer L2)</strong>. Our goal is to
+      transform <code>BlueprintTemplates</code> into 3D Humanoid Entities within the Genesis Chamber sandbox using
+      procedural generation and ECS.</p>
+
+    <section>
+      <h2>1. The Theory: From Intent to Mesh</h2>
+      <p>We use <strong>Procedural Generation</strong> to ensure that every agent is unique while remaining functionally
+        consistent with its assigned role (e.g., Software Developer vs. Anya PM).</p>
+      <div class="card">
+        <strong>Key Algorithms:</strong>
+        <ul>
+          <li><strong>L-Systems (Lindenmayer Systems):</strong> To define the "growth" of the humanoid skeleton
+            (rigging) based on config parameters.</li>
+          <li><strong>Binary Space Partitioning (BSP):</strong> Used to procedurally layout the 3D office environment
+            around the agent.</li>
+          <li><strong>WFC (Wave Function Collapse):</strong> To ensure the humanoid's components (arms, head, sensors)
+            connect logically according to Nueroid safety constraints.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. ADCL Layer Mapping</h2>
+      <table>
+        <tr>
+          <th>Layer</th>
+          <th>Function in this Project</th>
+        </tr>
+        <tr>
+          <td><strong>L2: Genesis Engine</strong></td>
+          <td>The Core. Handles the atomic writing of the 3D twin and its initial state machine.</td>
+        </tr>
+        <tr>
+          <td><strong>L3: Agent Society</strong></td>
+          <td>Defines the ECS components (e.g., <code>SkillUpdate</code>, <code>PersonalityUpdate</code>) that animate
+            the generated mesh.</td>
+        </tr>
+        <tr>
+          <td><strong>L6: Simulation Engine</strong></td>
+          <td>Allows us to fork the generated agent's state to test "what-if" scenarios in the 3D office.</td>
+        </tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. Implementation Workflow (TDD)</h2>
+      <p>As per Nueroid policy, <strong>TDD is non-negotiable</strong>. You must write the test before the fabrication
+        logic.</p>
+      <div class="logic-box">
+        <pre>
+// TDD Cycle for Humanoid Generation
+1. RED: Write test asserting Mesh.bones.count == config.height_ratio
+2. GREEN: Implement minimal procedural scaling logic
+3. REFACTOR: Distill logic into ECS System (GenesisFabricator)
+</pre>
+      </div>
+      <div class="card">
+        <h3>Fabrication Config (Intent JSON)</h3>
+        <p>This is what the Genesis Engine reads to begin the procedural loop:</p>
+        <div class="logic-box">
+          <pre style="color: #10b981;">
+{
+  "agent_id": "dev-alpha-9",
+  "role": "Software Developer",
+  "geometry": {
+    "height": 1.8,
+    "complexity": 0.8, // Affects L-System iterations
+    "material": "holographic_matte"
+  },
+  "ecs_components": ["CodeAnalysis", "VisionSensor", "AnyaSync"]
+}
+</pre>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. What You Are Missing (Crucial Components)</h2>
+      <p>To fully comply with the <strong>ADCL 8-Layer Architecture</strong>, ensure you include:</p>
+      <ul>
+        <li><strong>L0 Digital Physics:</strong> Every time an agent is generated, it must be recorded as an immutable
+          <code>DomainEvent</code>.</li>
+        <li><strong>Ontological Fabric (L1):</strong> Use the <code>NueroidORM</code> to route the 3D model data to
+          ScyllaDB or Redis for persistence.</li>
+        <li><strong>Rigging Matrices:</strong> The generated humanoid must have a 4x4 transformation matrix for each
+          bone to allow the "Device Transformation" described in the guidebook.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. The Genesis Chamber Sandbox</h2>
+      <p>The 3D office environment is not just decorative; it is a <strong>Simulation Sandbox (L6)</strong>. Agents
+        generated here must be able to interact with <code>OpticalTables</code> and <code>SensorArrays</code>.</p>
+      <div class="card" style="text-align: center; border: 2px dashed var(--primary);">
+        <p><strong></strong></p>
+        <p style="font-size: 0.8rem; color: #94a3b8;">Conceptual representation of Layer L2 Fabrication in progress.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p style="text-align: center; font-size: 0.8rem; margin-top: 3rem; color: #64748b;">
+        Nueroid Developer Universe &copy; 2026 | Industry 5.0 Compliant
+      </p>
+    </footer>
+  </div>
+</body>
+
+</html>
