@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Genesis Engine: Nueroid Sandbox</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/index.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div id="ui-layer" class="glass-matrix">
+    <div class="header">
+       <h1><i class="fas fa-cube"></i> Genesis Chamber</h1>
+       <p>PGA Humanoid Simulation</p>
+    </div>
+    
+    <div id="chat-container">
+      <div id="chat-box"></div>
+      <div class="input-group">
+        <input type="text" id="chat-input" placeholder="Query agent...">
+        <button id="chat-send">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="app"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
