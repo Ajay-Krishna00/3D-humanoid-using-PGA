@@ -33,6 +33,48 @@ body, html {
   pointer-events: auto;
 }
 
+#metadata-panel {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  z-index: 10;
+  width: 300px;
+  pointer-events: auto;
+  transition: opacity 0.3s ease;
+}
+
+#metadata-panel.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#metadata-panel h2 {
+  font-size: 1.2rem;
+  margin: 0 0 1rem;
+  color: var(--primary);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5rem;
+}
+
+#metadata-content {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  color: #fbbf24;
+}
+
+.agent-label {
+  background: var(--glass);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--border);
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: white;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  pointer-events: none; /* Let clicks pass through to the mesh */
+}
+
 .glass-matrix {
   background: var(--glass);
   backdrop-filter: blur(12px);
@@ -69,7 +111,7 @@ body, html {
 }
 
 #chat-box {
-  height: 150px;
+  height: 180px;
   overflow-y: auto;
   font-size: 0.85rem;
   display: flex;
@@ -86,7 +128,7 @@ body, html {
   gap: 0.5rem;
 }
 
-input {
+textarea {
   flex: 1;
   background: rgba(0,0,0,0.3);
   border: 1px solid var(--border);
@@ -95,9 +137,11 @@ input {
   color: white;
   outline: none;
   font-family: inherit;
+  resize: vertical;
+  min-height: 100px;
 }
 
-input:focus { border-color: var(--primary); }
+textarea:focus { border-color: var(--primary); }
 
 button {
   background: var(--primary);

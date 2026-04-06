@@ -17,8 +17,31 @@ const memoryMatrix = {
 
 app.post('/api/humanoid/chat', (req, res) => {
     const msg = req.body.message.toLowerCase();
-    let reply = "I am the procedural simulation agent. How can I assist?";
+    console.log(`\n[API] Received Message: "${msg}"`);
     
+    // Procedural Generation Intent parsing
+    if (msg.includes('agent') || msg.includes('create') || msg.includes('make') || msg.includes('spawn') || msg.includes('humanoid')) {
+        let height = 5.5; // Match office scale
+        const heightMatch = msg.match(/height (?:of )?([0-9.]+)/);
+        if (heightMatch) height = parseFloat(heightMatch[1]);
+        
+        let complexity = 1.0;
+        const compMatch = msg.match(/complexity (?:of )?([0-9.]+)/);
+        if (compMatch) complexity = parseFloat(compMatch[1]);
+
+        console.log(`[API] Triggering FABRICATE action -> Height: ${height}, Complexity: ${complexity}`);
+
+        return res.json({ 
+            reply: `Fabricating new agent with height ${height} and complexity ${complexity}...`,
+            action: 'FABRICATE',
+            config: {
+                role: 'Custom Agent',
+                geometry: { height, complexity }
+            }
+        });
+    }
+
+    let reply = "Describe the agent you want to construct! (e.g., 'Make an agent with height 6.0 and complexity 1.5')";
     if (msg.includes('test coverage')) {
         reply = `The current test coverage is ${memoryMatrix.test_coverage}.`;
     } else if (msg.includes('node score')) {
